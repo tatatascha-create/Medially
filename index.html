@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>Medially – der Medienkompetenzpodcast</title>
 <meta name="description" content="Gut mit Medien leben. Medially ist der Medienkompetenzpodcast von Kim & Natascha – hier kannst du alle Folgen direkt online hören.">
 <meta name="theme-color" content="#2a1349">
@@ -18,8 +19,13 @@
   --radius:18px; --shadow:0 6px 24px rgba(42,19,73,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-64px;z-index:100;background:#fff;color:var(--ink);padding:10px 18px;border-radius:10px;font-weight:700;box-shadow:var(--shadow);transition:top .15s}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
 img{max-width:100%;display:block}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -167,6 +173,7 @@ dialog::backdrop{background:rgba(29,13,56,.55);backdrop-filter:blur(2px)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Direkt zum Inhalt springen</a>
 
 <header class="hero">
   <div class="wrap hero-inner">
@@ -175,7 +182,7 @@ dialog::backdrop{background:rgba(29,13,56,.55);backdrop-filter:blur(2px)}
       <h1>Medially –<br>der Medienkompetenzpodcast</h1>
       <p class="hosts">mit Kim &amp; Natascha</p>
       <p class="desc" id="heroDesc">Gut mit Medien leben. Es ist möglich! Wir sind Medienpädagoginnen und Podcastfans und quatschen über mediale Phänomene – zum Nachdenken, gegen Vorurteile. Folgen werden geladen …</p>
-      <button class="toggle-desc" id="descToggle" hidden>mehr lesen</button>
+      <button class="toggle-desc" id="descToggle" aria-expanded="false" hidden>mehr lesen</button>
       <div class="platforms">
         <a class="pill spotify" href="https://open.spotify.com/show/3UwHUEhkmgAsqm0YimvGM0" target="_blank" rel="noopener" id="lnkSpotify">
           <svg viewBox="0 0 24 24" fill="none" stroke="#062d16" stroke-width="2" stroke-linecap="round"><path d="M7 9.7c3.4-1 7-.6 9.8 1"/><path d="M7.6 13c2.8-.8 5.7-.5 8 .9"/><path d="M8.3 16.2c2.2-.6 4.4-.3 6.2.8"/></svg>
@@ -194,13 +201,14 @@ dialog::backdrop{background:rgba(29,13,56,.55);backdrop-filter:blur(2px)}
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="toolbar">
     <div class="searchbox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="search" id="search" placeholder="Folgen durchsuchen …" aria-label="Folgen durchsuchen">
+      <label class="visually-hidden" for="search">Folgen durchsuchen</label>
+      <input type="search" id="search" placeholder="Folgen durchsuchen …">
     </div>
-    <span class="result-count" id="resultCount" hidden></span>
+    <span class="result-count" id="resultCount" aria-live="polite" hidden></span>
   </div>
 
   <section class="now" id="nowPlaying" aria-label="Aktueller Player">
@@ -238,7 +246,7 @@ dialog::backdrop{background:rgba(29,13,56,.55);backdrop-filter:blur(2px)}
   </section>
 
   <div class="list-head"><h2>Folgen</h2></div>
-  <section class="list" id="list" aria-live="polite"></section>
+  <section class="list" id="list"></section>
   <div class="empty" id="empty" hidden>Für deine Suche wurde keine Folge gefunden.</div>
   <div class="loadmore-row"><button class="loadmore" id="loadMore" hidden>Weitere Folgen laden</button></div>
 </main>
@@ -257,8 +265,8 @@ dialog::backdrop{background:rgba(29,13,56,.55);backdrop-filter:blur(2px)}
 </footer>
 
 <!-- Mini-Player -->
-<div class="mini" id="mini" aria-label="Mini-Player">
-  <div class="seekline" id="miniSeek"><i id="miniFill"></i></div>
+<div class="mini" id="mini" role="region" aria-label="Mini-Player">
+  <div class="seekline" id="miniSeek" aria-hidden="true"><i id="miniFill"></i></div>
   <div class="mini-row">
     <img id="miniCover" alt="">
     <span class="m-title" id="miniTitle">–</span>
@@ -270,9 +278,9 @@ dialog::backdrop{background:rgba(29,13,56,.55);backdrop-filter:blur(2px)}
   </div>
 </div>
 
-<div class="toasts" id="toasts"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
-<dialog id="dlg">
+<dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="dlg-head"><h2 id="dlgTitle"></h2><button id="dlgClose" aria-label="Schließen">×</button></div>
   <div class="dlg-body" id="dlgBody"></div>
 </dialog>
@@ -285,14 +293,14 @@ dialog::backdrop{background:rgba(29,13,56,.55);backdrop-filter:blur(2px)}
    KONFIGURATION – HIER YYY ALLES ANPASSEN
    =====================================================================
    FEED_URL: RSS-Feed deines Podcasts.
-     · Aktuell (Podigee): https://medially.podigee.io/feed/mp3
-     · Nach dem Umzug zu Spotify für Creator: dort unter
-       "Podcast-Einstellungen / Verbreitung" die neue Feed-URL kopieren
-       (beginnt meistens mit https://podcasts.spotify.com/... oder
-       https://anchor.fm/s/.../podcast/rss) und hier einsetzen.
+     · Der Umzug zu Spotify für Creator ist erfolgt, der neue Feed ist:
+       https://anchor.fm/s/11a3a5398/podcast/rss
+     · Falls sich die URL künftig wieder ändert: In Spotify für Creators
+       unter "Einstellungen → Verbreitung" die aktuelle RSS-Adresse
+       kopieren und hier eintragen.
    ===================================================================== */
 const CONFIG = {
-  FEED_URL: "https://medially.podigee.io/feed/mp3",
+  FEED_URL: "https://anchor.fm/s/11a3a5398/podcast/rss",
   PAGE_URL: "https://www.medially.de/",
   IMPRESSUM: `
     <p><strong>Platzhalter – bitte anpassen:</strong> Trage hier deine Angaben nach § 5 DDG (ehemals § 5 TMG) ein: Name, Anschrift, E-Mail, ggf. Umsatzsteuer-ID und verantwortlich i. S. d. § 18 Abs. 2 MStV.</p>
@@ -340,6 +348,12 @@ function toast(msg){
   t.className = "toast"; t.textContent = msg;
   $("#toasts").appendChild(t);
   setTimeout(() => t.remove(), 3200);
+}
+function tagDecorativeSVG(){
+  document.querySelectorAll("svg:not([aria-hidden])").forEach(s => {
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("focusable", "false");
+  });
 }
 function loadJSON(k, fb){ try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } }
 function saveJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
@@ -502,7 +516,7 @@ function cardHTML(ep){
       </div>
       <h3>${esc(ep.title)}</h3>
       <div class="desc">${ep.html || "<p>Keine Beschreibung vorhanden.</p>"}</div>
-      <button class="more" data-act="more">Shownotes ein/ausklappen</button>
+      <button class="more" data-act="more" aria-expanded="false">Shownotes ein-/ausklappen</button>
       <div class="actions">
         <button class="act" data-act="copy" title="Link kopieren" aria-label="Link zu dieser Folge kopieren">${ico.copy}</button>
         <a class="act wa" data-act="wa" title="Auf WhatsApp teilen" aria-label="Auf WhatsApp teilen" href="https://wa.me/?text=${encodeURIComponent(ep.title + " – " + epShareURL(ep))}" target="_blank" rel="noopener">${ico.wa}</a>
@@ -520,6 +534,7 @@ function render(reset){
   if (reset) { list.innerHTML = ""; shown = 0; }
   const slice = filtered.slice(shown, shown + CONFIG.PAGE_SIZE);
   list.insertAdjacentHTML("beforeend", slice.map(cardHTML).join(""));
+  tagDecorativeSVG();
   list.querySelectorAll(".desc").forEach(d => {
     if (d.scrollHeight <= d.clientHeight + 2) {
       const btn = d.parentElement.querySelector(".more");
@@ -542,6 +557,9 @@ function applyFilter(){
 function setPlayIcon(playing){
   $("#playIcon").innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
   $("#miniPlayIcon").innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+  const lbl = playing ? "Wiedergabe pausieren" : "Wiedergabe starten";
+  $("#btnPlay").setAttribute("aria-label", lbl);
+  $("#miniPlay").setAttribute("aria-label", lbl);
   document.querySelectorAll(".play-fab").forEach(f => {
     const mine = current && f.closest(".card")?.dataset.id === current.id;
     f.classList.toggle("playing", !!mine && playing);
@@ -647,6 +665,7 @@ let lastSave = 0;
 audio.addEventListener("timeupdate", () => {
   const d = audio.duration || current?.duration || 0;
   $("#seek").value = d ? (audio.currentTime / d) * 1000 : 0;
+  $("#seek").setAttribute("aria-valuetext", fmtTime(audio.currentTime) + " von " + fmtTime(d));
   $("#timeCur").textContent = fmtTime(audio.currentTime);
   if (d) $("#timeDur").textContent = fmtTime(d);
   $("#miniFill").style.width = d ? (audio.currentTime / d) * 100 + "%" : "0%";
@@ -673,12 +692,13 @@ $("#miniSeek").addEventListener("click", e => {
   const d = audio.duration || current?.duration || 0;
   if (d) audio.currentTime = ((e.clientX - e.currentTarget.getBoundingClientRect().left) / e.currentTarget.clientWidth) * d;
 });
-$("#vol").addEventListener("input", e => { audio.volume = +e.target.value; saveJSON("mediallyVolV1", audio.volume); });
+$("#vol").addEventListener("input", e => { audio.volume = +e.target.value; saveJSON("mediallyVolV1", audio.volume); $("#vol").setAttribute("aria-valuetext", Math.round(audio.volume * 100) + " Prozent"); });
 $("#search").addEventListener("input", applyFilter);
 $("#loadMore").addEventListener("click", () => render(false));
 $("#descToggle").addEventListener("click", () => {
   const d = $("#heroDesc");
   d.classList.toggle("open");
+  $("#descToggle").setAttribute("aria-expanded", d.classList.contains("open"));
   $("#descToggle").textContent = d.classList.contains("open") ? "weniger" : "mehr lesen";
 });
 
@@ -692,7 +712,9 @@ $("#list").addEventListener("click", e => {
     if (current === ep) togglePlay();
     else selectEpisode(ep, { autoplay: true });
   } else if (act === "more") {
-    card.querySelector(".desc").classList.toggle("open");
+    const d = card.querySelector(".desc");
+    d.classList.toggle("open");
+    card.querySelector(".more").setAttribute("aria-expanded", d.classList.contains("open"));
   } else if (act === "copy") {
     copyText(epShareURL(ep));
   } else if (act === "native") {
@@ -757,7 +779,9 @@ function handleDeepLink(){
   applyFilter();
   const target = [...document.querySelectorAll(".card")].find(c => c.dataset.id === ep.id);
   if (target) {
+    target.setAttribute("tabindex", "-1");
     target.classList.add("highlight");
+    target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => target.classList.remove("highlight"), 4000);
   }
@@ -785,6 +809,7 @@ function setHero(channelData, fromCache){
   }
 }
 async function init(){
+  tagDecorativeSVG();
   audio.volume = loadJSON("mediallyVolV1", 1);
   $("#vol").value = audio.volume;
   const sp = loadJSON(SPEED_KEY, 1);
