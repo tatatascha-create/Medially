@@ -116,8 +116,6 @@ input[type=range]::-moz-range-progress{background:var(--gold);height:6px;border-
 .act svg{width:16px;height:16px}
 .act.wa{background:#eaf7ee;color:#1d7a3a}
 .act.wa:hover{background:#d3eedd}
-.act.x{background:#e9e9ef;color:#111}
-.act.x:hover{background:#dad9e2}
 .progressline{height:4px;border-radius:999px;background:var(--line);margin-top:12px;overflow:hidden}
 .progressline i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .4s}
 .loadmore-row{text-align:center;margin:22px 0 8px}
@@ -479,9 +477,7 @@ const ico = {
   pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5 13.9c-.2.6-1.2 1.1-1.7 1.2-.4 0-1 .1-1.6-.1-2.6-.8-4.3-2.4-5.6-4.9-.3-.6-.6-1.5-.5-2.2.1-.7.5-1.2.9-1.5.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5s.7 1.7.8 1.8c0 .1.1.3 0 .5-.2.4-.4.6-.7.9-.1.1-.3.3-.1.6.6 1 1.3 1.7 2.3 2.2.3.2.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.4-.1 1.2z"/></svg>',
-  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L2.2 3h6.4l4.4 5.9L17.5 3zm-1.1 16.1h1.7L7.7 4.8H5.9l10.5 14.3z"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg>',
-  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>',
   ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
 };
 
@@ -520,9 +516,7 @@ function cardHTML(ep){
       <div class="actions">
         <button class="act" data-act="copy" title="Link kopieren" aria-label="Link zu dieser Folge kopieren">${ico.copy}</button>
         <a class="act wa" data-act="wa" title="Auf WhatsApp teilen" aria-label="Auf WhatsApp teilen" href="https://wa.me/?text=${encodeURIComponent(ep.title + " – " + epShareURL(ep))}" target="_blank" rel="noopener">${ico.wa}</a>
-        <a class="act x" data-act="x" title="Auf X teilen" aria-label="Auf X teilen" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(ep.title)}&url=${encodeURIComponent(epShareURL(ep))}" target="_blank" rel="noopener">${ico.x}</a>
         ${navigator.share ? `<button class="act" data-act="native" title="Teilen …" aria-label="Folge teilen">${ico.share}</button>` : ""}
-        <a class="act" data-act="dl" title="MP3 herunterladen" aria-label="MP3 herunterladen" href="${esc(ep.audio)}" download>${ico.dl}</a>
         ${ep.link ? `<a class="act" data-act="ext" title="Folgeneintrag im Feed" aria-label="Folgeneintrag im Feed" href="${esc(ep.link)}" target="_blank" rel="noopener">${ico.ext}</a>` : ""}
       </div>
       <div class="progressline"><i style="width:${progressPct(ep)}%"></i></div>
